@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makeup Equations Quiz</title>
+<style>
+    body { font-family: Arial, sans-serif; background-color: #fff0f5; padding: 20px; }
+    h1 { color: #d63384; }
+    .question { display: none; margin-bottom: 20px; }
+    .active { display: block; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+    .navigation { margin-top: 15px; }
+    button { padding: 8px 12px; margin: 5px; background-color: #d63384; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:disabled { background-color: #f0a6c0; cursor: not-allowed; }
+    .score { margin-top: 20px; font-size: 18px; font-weight: bold; }
+    .progress { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Makeup Equations Quiz</h1>
+<div id="quiz-container">
+    <div id="progress" class="progress">Question 1 of 10</div>
+
+    <!-- Question 1 -->
+    <div class="question active">
+        <p>1. Lily bought 3 lipsticks for $15. Each lipstick costs the same. Find the cost of one lipstick (x).</p>
+        <input type="number" id="q1" placeholder="Enter value of x">
+        <button onclick="checkAnswer(1, 5, 'Each lipstick costs $5.')">Check</button>
+        <div class="feedback" id="feedback1"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+        <p>2. A perfume costs $x. Emily buys 2 perfumes and pays $14. Find the value of x.</p>
+        <input type="number" id="q2" placeholder="Enter value of x">
+        <button onclick="checkAnswer(2, 7, 'Each perfume costs $7.')">Check</button>
+        <div class="feedback" id="feedback2"></div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+        <p>3. Sara bought x nail polishes at $2 each. She spent $10 in total. Find x.</p>
+        <input type="number" id="q3" placeholder="Enter value of x">
+        <button onclick="checkAnswer(3, 5, 'Sara bought 5 nail polishes.')">Check</button>
+        <div class="feedback" id="feedback3"></div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question">
+        <p>4. One lipstick costs $x, and one blush costs $y. Together, they cost $12. If the lipstick is $5, find y.</p>
+        <input type="number" id="q4" placeholder="Enter value of y">
+        <button onclick="checkAnswer(4, 7, 'The blush costs $7.')">Check</button>
+        <div class="feedback" id="feedback4"></div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question">
+        <p>5. A mascara costs x dollars, and an eyeliner costs y dollars. Together they cost $11. If mascara costs $6, find y.</p>
+        <input type="number" id="q5" placeholder="Enter value of y">
+        <button onclick="checkAnswer(5, 5, 'The eyeliner costs $5.')">Check</button>
+        <div class="feedback" id="feedback5"></div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question">
+        <p>6. Two nail polishes and one lipstick cost $14. If one nail polish costs $4, find the price of the lipstick (x).</p>
+        <input type="number" id="q6" placeholder="Enter value of x">
+        <button onclick="checkAnswer(6, 6, 'The lipstick costs $6.')">Check</button>
+        <div class="feedback" id="feedback6"></div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="question">
+        <p>7. A blush costs x dollars. Two blushes cost the same as one lipstick and one eyeliner, together $12. If the lipstick is $7 and eyeliner is $5, find x.</p>
+        <input type="number" id="q7" placeholder="Enter value of x">
+        <button onclick="checkAnswer(7, 6, 'Each blush costs $6.')">Check</button>
+        <div class="feedback" id="feedback7"></div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="question">
+        <p>8. Lipstick (x) + Perfume (y) = $13. If x = $8, find y.</p>
+        <input type="number" id="q8" placeholder="Enter value of y">
+        <button onclick="checkAnswer(8, 5, 'The perfume costs $5.')">Check</button>
+        <div class="feedback" id="feedback8"></div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="question">
+        <p>9. Two lipsticks and three eyeliners together cost $23. If one lipstick is $7 and one eyeliner is y, find y.</p>
+        <input type="number" id="q9" placeholder="Enter value of y">
+        <button onclick="checkAnswer(9, 3, 'Each eyeliner costs $3.')">Check</button>
+        <div class="feedback" id="feedback9"></div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="question">
+        <p>10. One lipstick (x) + one blush (y) + one perfume (z) = $20. If x = 7 and y = 6, find z.</p>
+        <input type="number" id="q10" placeholder="Enter value of z">
+        <button onclick="checkAnswer(10, 7, 'The perfume costs $7.')">Check</button>
+        <div class="feedback" id="feedback10"></div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeQuestion(-1)" disabled>Previous</button>
+        <button id="nextBtn" onclick="changeQuestion(1)">Next</button>
+    </div>
+
+    <div class="score" id="score">Score: 0</div>
+</div>
+
+<script>
+let currentQuestion = 0;
+let score = 0;
+const questions = document.querySelectorAll('.question');
+
+function changeQuestion(n) {
+    questions[currentQuestion].classList.remove('active');
+    currentQuestion += n;
+    questions[currentQuestion].classList.add('active');
+    document.getElementById('progress').innerText = `Question ${currentQuestion + 1} of ${questions.length}`;
+    document.getElementById('prevBtn').disabled = currentQuestion === 0;
+    document.getElementById('nextBtn').disabled = currentQuestion === questions.length - 1;
+}
+
+function checkAnswer(qNumber, correctValue, explanation) {
+    const input = document.getElementById('q' + qNumber);
+    const feedback = document.getElementById('feedback' + qNumber);
+    if (parseFloat(input.value) === correctValue) {
+        feedback.innerHTML = `✔ Correct! ${explanation}`;
+        feedback.className = 'feedback correct';
+        score++;
+    } else {
+        feedback.innerHTML = `✖ Incorrect. ${explanation}`;
+        feedback.className = 'feedback incorrect';
+    }
+    document.getElementById('score').innerText = `Score: ${score}`;
+}
+</script>
+
+</body>
+</html>
